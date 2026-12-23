@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Nasly 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="fxCanvas"></canvas>
+
+<!-- ═══════ 1. BIENVENIDA ═══════ -->
+<section id="welcomeScreen" class="screen welcome-bg">
+  <div class="welcome-frame">
+    <h1 class="game-title">PARA NASLY</h1>
+    <p class="welcome-sub">✦ un pequeño jardín hecho con cariño ✦</p>
+    <canvas id="catWalkCanvas" width="320" height="140"></canvas>
+    <div class="speech" id="welcomeSpeech"></div>
+    <button id="enterBtn" class="pixel-btn big hidden">▶ EMPEZAR</button>
+  </div>
+</section>
+
+<!-- ═══════ 2. ESCENA NOCTURNA ═══════ -->
+<section id="gardenScreen" class="screen hidden">
+  <header class="hud">
+    <span class="hud-item">🌙 Noche estrellada</span>
+    <button id="musicBtn" class="pixel-btn tiny">♪ MÚSICA</button>
+  </header>
+
+  <div class="garden-wrap">
+    <canvas id="gardenCanvas" width="320" height="180"></canvas>
+    <p class="controls-hint">Observa las estrellas… y elige tu sorpresa 💕</p>
+  </div>
+
+  <div class="scene-buttons">
+    <button id="toLiliesBtn" class="scene-btn left">🌸 Ver los Lirios</button>
+    <button id="toLetterBtn" class="scene-btn right">💌 Leer la Carta</button>
+  </div>
+
+  <div class="bottom-banner">
+    <p>🐾 ¡Feliz Cumpleaños y Feliz Navidad! 🎄✨ 🐾</p>
+    <p class="sign">🐾 Con cariño, Adrian ❤️</p>
+  </div>
+</section>
+
+<!-- ═══════ 3. CARTA ═══════ -->
+<section id="letterScreen" class="screen hidden">
+  <div class="letter-stage">
+
+    <svg class="floral-frame" viewBox="0 0 700 900" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <radialGradient id="rp1" cx="50%" cy="30%" r="75%">
+          <stop offset="0%" stop-color="#FCEAEC"/><stop offset="60%" stop-color="#F0C6CD"/><stop offset="100%" stop-color="#DFA6B0"/>
+        </radialGradient>
+        <radialGradient id="rp2" cx="50%" cy="35%" r="75%">
+          <stop offset="0%" stop-color="#F8D8DD"/><stop offset="65%" stop-color="#E8B0BA"/><stop offset="100%" stop-color="#CE8D9C"/>
+        </radialGradient>
+        <radialGradient id="rp3" cx="50%" cy="40%" r="75%">
+          <stop offset="0%" stop-color="#F2C4CC"/><stop offset="70%" stop-color="#DA98A6"/><stop offset="100%" stop-color="#BE7688"/>
+        </radialGradient>
+        <radialGradient id="rc" cx="50%" cy="40%" r="70%">
+          <stop offset="0%" stop-color="#E8A8B2"/><stop offset="100%" stop-color="#B06878"/>
+        </radialGradient>
+        <radialGradient id="rcream" cx="50%" cy="30%" r="75%">
+          <stop offset="0%" stop-color="#FBF4EC"/><stop offset="60%" stop-color="#F0E0D4"/><stop offset="100%" stop-color="#DCC4B4"/>
+        </radialGradient>
+        <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#B8AC8C"/><stop offset="100%" stop-color="#8E8468"/>
+        </linearGradient>
+        <linearGradient id="leaf2" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#CFC4A4"/><stop offset="100%" stop-color="#A89E80"/>
+        </linearGradient>
+        <filter id="wc"><feGaussianBlur stdDeviation="0.7"/></filter>
+
+        <symbol id="rose" viewBox="-50 -50 100 100">
+          <g filter="url(#wc)">
+            <g fill="url(#rp1)" opacity="0.95">
+              <ellipse cx="0" cy="-30" rx="15" ry="21"/><ellipse cx="0" cy="-30" rx="15" ry="21" transform="rotate(45)"/>
+              <ellipse cx="0" cy="-30" rx="15" ry="21" transform="rotate(90)"/><ellipse cx="0" cy="-30" rx="15" ry="21" transform="rotate(135)"/>
+              <ellipse cx="0" cy="-30" rx="15" ry="21" transform="rotate(180)"/><ellipse cx="0" cy="-30" rx="15" ry="21" transform="rotate(225)"/>
+              <ellipse cx="0" cy="-30" rx="15" ry="21" transform="rotate(270)"/><ellipse cx="0" cy="-30" rx="15" ry="21" transform="rotate(315)"/>
+            </g>
+            <g fill="url(#rp2)">
+              <ellipse cx="0" cy="-20" rx="12" ry="16" transform="rotate(20)"/><ellipse cx="0" cy="-20" rx="12" ry="16" transform="rotate(80)"/>
+              <ellipse cx="0" cy="-20" rx="12" ry="16" transform="rotate(140)"/><ellipse cx="0" cy="-20" rx="12" ry="16" transform="rotate(200)"/>
+              <ellipse cx="0" cy="-20" rx="12" ry="16" transform="rotate(260)"/><ellipse cx="0" cy="-20" rx="12" ry="16" transform="rotate(320)"/>
+            </g>
+            <g fill="url(#rp3)">
+              <ellipse cx="0" cy="-11" rx="8" ry="11" transform="rotate(40)"/><ellipse cx="0" cy="-11" rx="8" ry="11" transform="rotate(115)"/>
+              <ellipse cx="0" cy="-11" rx="8" ry="11" transform="rotate(190)"/><ellipse cx="0" cy="-11" rx="8" ry="11" transform="rotate(265)"/>
+            </g>
+            <circle r="6" fill="url(#rc)"/>
+            <g fill="#C9A86A"><circle cx="0" cy="-3" r="1.1"/><circle cx="3" cy="1" r="1.1"/><circle cx="-3" cy="1" r="1.1"/><circle cx="0" cy="4" r="1.1"/></g>
+          </g>
+        </symbol>
+
+        <symbol id="roseC" viewBox="-50 -50 100 100">
+          <g filter="url(#wc)">
+            <g fill="url(#rcream)" opacity="0.95">
+              <ellipse cx="0" cy="-29" rx="15" ry="21"/><ellipse cx="0" cy="-29" rx="15" ry="21" transform="rotate(51)"/>
+              <ellipse cx="0" cy="-29" rx="15" ry="21" transform="rotate(102)"/><ellipse cx="0" cy="-29" rx="15" ry="21" transform="rotate(153)"/>
+              <ellipse cx="0" cy="-29" rx="15" ry="21" transform="rotate(204)"/><ellipse cx="0" cy="-29" rx="15" ry="21" transform="rotate(255)"/>
+              <ellipse cx="0" cy="-29" rx="15" ry="21" transform="rotate(306)"/>
+            </g>
+            <g fill="url(#rp1)" opacity="0.7">
+              <ellipse cx="0" cy="-18" rx="11" ry="15" transform="rotate(30)"/><ellipse cx="0" cy="-18" rx="11" ry="15" transform="rotate(102)"/>
+              <ellipse cx="0" cy="-18" rx="11" ry="15" transform="rotate(174)"/><ellipse cx="0" cy="-18" rx="11" ry="15" transform="rotate(246)"/>
+              <ellipse cx="0" cy="-18" rx="11" ry="15" transform="rotate(318)"/>
+            </g>
+            <circle r="5.5" fill="url(#rc)" opacity="0.85"/>
+            <g fill="#C9A86A"><circle cx="0" cy="-2" r="1"/><circle cx="2.5" cy="1.5" r="1"/><circle cx="-2.5" cy="1.5" r="1"/></g>
+          </g>
+        </symbol>
+
+        <symbol id="lf" viewBox="0 0 40 16">
+          <path d="M0,8 C9,0 29,0 39,8 C29,16 9,16 0,8 Z" fill="url(#leaf)"/>
+          <path d="M3,8 L36,8" stroke="#7A7058" stroke-width="0.7" opacity="0.55" fill="none"/>
+        </symbol>
+        <symbol id="lf2" viewBox="0 0 40 16">
+          <path d="M0,8 C9,0 29,0 39,8 C29,16 9,16 0,8 Z" fill="url(#leaf2)"/>
+          <path d="M3,8 L36,8" stroke="#8A8068" stroke-width="0.7" opacity="0.5" fill="none"/>
+        </symbol>
+      </defs>
+
+      <rect x="198" y="148" width="304" height="604" fill="none" stroke="#C9A86A" stroke-width="2.5" opacity="0.85"/>
+      <rect x="206" y="156" width="288" height="588" fill="none" stroke="#C9A86A" stroke-width="0.8" opacity="0.5"/>
+
+      <g stroke="#C9A86A" stroke-width="1.4" fill="none" opacity="0.8" stroke-linecap="round">
+        <path d="M170,110 Q200,140 195,180"/><path d="M535,105 Q510,135 515,175"/>
+        <path d="M160,720 Q190,740 195,780"/><path d="M545,730 Q520,750 515,785"/>
+      </g>
+      <g fill="#C9A86A" opacity="0.9">
+        <circle cx="170" cy="110" r="2.4"/><circle cx="183" cy="132" r="2"/><circle cx="192" cy="158" r="2.2"/>
+        <circle cx="535" cy="105" r="2.4"/><circle cx="523" cy="130" r="2"/><circle cx="517" cy="155" r="2.2"/>
+        <circle cx="160" cy="720" r="2.4"/><circle cx="178" cy="742" r="2"/><circle cx="190" cy="768" r="2.2"/>
+        <circle cx="545" cy="730" r="2.4"/><circle cx="528" cy="752" r="2"/><circle cx="518" cy="776" r="2.2"/>
+      </g>
+
+      <use href="#roseC" x="115" y="60" width="100" height="100"/>
+      <use href="#rose" x="210" y="38" width="120" height="120"/>
+      <use href="#roseC" x="320" y="28" width="110" height="110"/>
+      <use href="#rose" x="420" y="40" width="115" height="115"/>
+      <use href="#roseC" x="510" y="65" width="100" height="100"/>
+      <use href="#lf" x="80" y="90" width="50" height="20" transform="rotate(-30 105 100)"/>
+      <use href="#lf2" x="170" y="30" width="48" height="20" transform="rotate(-55 194 40)"/>
+      <use href="#lf" x="290" y="22" width="52" height="20" transform="rotate(8 316 32)"/>
+      <use href="#lf2" x="390" y="26" width="50" height="20" transform="rotate(-12 415 36)"/>
+      <use href="#lf" x="490" y="34" width="48" height="20" transform="rotate(35 514 44)"/>
+      <use href="#lf2" x="570" y="80" width="46" height="20" transform="rotate(60 593 90)"/>
+
+      <use href="#rose" x="90" y="190" width="105" height="105"/>
+      <use href="#roseC" x="82" y="320" width="98" height="98"/>
+      <use href="#rose" x="92" y="440" width="102" height="102"/>
+      <use href="#roseC" x="86" y="560" width="95" height="95"/>
+      <use href="#lf" x="65" y="275" width="46" height="20" transform="rotate(-75 88 285)"/>
+      <use href="#lf2" x="60" y="380" width="48" height="20" transform="rotate(95 84 390)"/>
+      <use href="#lf" x="68" y="500" width="44" height="20" transform="rotate(-85 90 510)"/>
+      <use href="#lf2" x="62" y="620" width="46" height="20" transform="rotate(80 85 630)"/>
+
+      <use href="#roseC" x="522" y="185" width="100" height="100"/>
+      <use href="#rose" x="530" y="310" width="104" height="104"/>
+      <use href="#roseC" x="524" y="430" width="98" height="98"/>
+      <use href="#rose" x="528" y="550" width="102" height="102"/>
+      <use href="#lf2" x="572" y="270" width="48" height="20" transform="rotate(80 596 280)"/>
+      <use href="#lf" x="576" y="380" width="46" height="20" transform="rotate(-88 599 390)"/>
+      <use href="#lf2" x="570" y="500" width="48" height="20" transform="rotate(85 594 510)"/>
+      <use href="#lf" x="574" y="620" width="46" height="20" transform="rotate(-78 597 630)"/>
+
+      <use href="#rose" x="115" y="735" width="110" height="110"/>
+      <use href="#roseC" x="220" y="752" width="105" height="105"/>
+      <use href="#rose" x="320" y="748" width="115" height="115"/>
+      <use href="#roseC" x="420" y="740" width="108" height="108"/>
+      <use href="#rose" x="508" y="720" width="98" height="98"/>
+      <use href="#lf" x="90" y="795" width="50" height="20" transform="rotate(25 115 805)"/>
+      <use href="#lf2" x="205" y="815" width="48" height="20" transform="rotate(-10 229 825)"/>
+      <use href="#lf" x="315" y="820" width="52" height="20" transform="rotate(12 341 830)"/>
+      <use href="#lf2" x="425" y="812" width="48" height="20" transform="rotate(-18 449 822)"/>
+      <use href="#lf" x="530" y="780" width="46" height="20" transform="rotate(45 553 790)"/>
+    </svg>
+
+    <div class="letter-paper">
+      <h2 class="letter-title">Para Nasly</h2>
+      <p id="letterText"></p>
+      <p class="letter-sign">— con cariño, Adrian</p>
+      <div class="adrian-avatar">
+        <img src="assets/adrian.png" alt="Adrian" class="pixel-avatar">
+      </div>
+      <div class="letter-actions">
+        <button id="replayBtn" class="pixel-btn tiny">↺ volver</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

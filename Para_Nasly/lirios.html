@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lirios Brillantes ✨ para Nasly</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #040203;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-family: 'Courier New', monospace;
+  }
+  .container {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+  }
+  .lily-img {
+    max-width: 100%;
+    max-height: 85vh;
+    display: block;
+    filter: drop-shadow(0 0 30px rgba(255,105,170,0.6))
+            drop-shadow(0 0 60px rgba(255,105,170,0.3));
+    animation: float 6s ease-in-out infinite, glow 3s ease-in-out infinite alternate;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  @keyframes glow {
+    from { filter: drop-shadow(0 0 30px rgba(255,105,170,0.5)); }
+    to   { filter: drop-shadow(0 0 50px rgba(255,180,220,0.9)); }
+  }
+  .title {
+    color: #ffb8d8;
+    font-size: 1.4rem;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(255,105,170,0.8);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+  }
+  canvas#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+  }
+  .back-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: rgba(255,255,255,0.1);
+    color: #ffb8d8;
+    border: 2px solid rgba(255,184,216,0.3);
+    padding: 10px 20px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 8px;
+    z-index: 20;
+    transition: all 0.3s;
+  }
+  .back-btn:hover {
+    background: rgba(255,255,255,0.2);
+    border-color: rgba(255,184,216,0.6);
+  }
+</style>
+</head>
+<body>
+  <button class="back-btn" onclick="window.location.href='index.html'">← Volver al jardín</button>
+  <canvas id="particles"></canvas>
+  <div class="container">
+    <div class="title">✦ PARA NASLY ✦</div>
+    <img src="glowing_lilies.png" alt="Lirios brillantes" class="lily-img">
+  </div>
+
+<script>
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+function resize(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+resize();
+addEventListener('resize', resize);
+
+const particles = Array.from({length: 80}, () => ({
+  x: Math.random() * innerWidth,
+  y: Math.random() * innerHeight,
+  r: Math.random() * 2 + 0.5,
+  vy: -Math.random() * 0.5 - 0.2,
+  vx: (Math.random() - 0.5) * 0.3,
+  phase: Math.random() * Math.PI * 2
+}));
+
+function animate(t) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    p.y += p.vy;
+    p.x += p.vx + Math.sin(t/1000 + p.phase) * 0.2;
+    if (p.y < -10) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
+    const alpha = 0.3 + 0.7 * Math.abs(Math.sin(t/800 + p.phase));
+    ctx.fillStyle = `rgba(255, 200, 230, ${alpha})`;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  requestAnimationFrame(animate);
+}
+animate(0);
+</script>
+</body>
+</html>
